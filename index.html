@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 6th Anniversary, Bubu 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --deep: #1a0a0a;
+    --crimson: #8b1a2b;
+    --rose: #c4435a;
+    --cream: #fdf6ee;
+    --parchment: #f5ead8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 60%, #3a0d18 0%, #1a0a0a 70%);
+    overflow: hidden;
+  }
+
+  /* Floating petals */
+  .petal {
+    position: absolute;
+    width: 8px;
+    height: 12px;
+    border-radius: 50% 0 50% 0;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.3; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 60px,
+      rgba(201,169,110,0.02) 60px,
+      rgba(201,169,110,0.02) 61px
+    );
+    pointer-events: none;
+  }
+
+  .anni-label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.6s forwards;
+  }
+
+  .hero-main em {
+    font-style: italic;
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .hero-years {
+    margin-top: 1.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 3vw, 1.8rem);
+    color: var(--rose);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.9s forwards;
+  }
+
+  .hero-message {
+    margin-top: 2.5rem;
+    max-width: 560px;
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    font-weight: 300;
+    line-height: 1.9;
+    color: rgba(253,246,238,0.7);
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1.2s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    top: 38rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 1s ease 2s forwards;
+  }
+
+  .scroll-hint span {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:1} }
+
+  .divider {
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 3rem auto;
+  }
+
+  /* ── CAROUSEL ── */
+  .section {
+    padding: 5rem 1.5rem;
+    position: relative;
+  }
+
+  .section-label {
+    text-align: center;
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    font-size: 0.72rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 3.5rem;
+  }
+
+  .carousel-wrap {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .carousel-track-outer {
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .carousel-track {
+    display: flex;
+    transition: transform 0.7s cubic-bezier(0.77,0,0.18,1);
+  }
+
+  .carousel-slide {
+    min-width: 100%;
+    position: relative;
+  }
+
+  .carousel-slide img,
+  .carousel-slide .img-placeholder {
+    width: 100%;
+    aspect-ratio: 16/10;
+    object-fit: contain;
+    display: block;
+  }
+
+  .img-placeholder {
+    background: linear-gradient(135deg, #2a0d14, #3d1525, #1a0a0a);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(201,169,110,0.5);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    gap: 1rem;
+  }
+
+  .img-placeholder p {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+    text-transform: uppercase;
+    color: rgba(201,169,110,0.4);
+  }
+
+  .slide-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 2rem 2rem 1.5rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 100%);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    text-align: center;
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(201,169,110,0.3);
+    background: rgba(26,10,10,0.8);
+    color: var(--gold);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    z-index: 10;
+    backdrop-filter: blur(4px);
+  }
+
+  .carousel-btn:hover {
+    background: var(--crimson);
+    border-color: var(--rose);
+    color: var(--cream);
+  }
+
+  .carousel-btn.prev { left: -60px; }
+  .carousel-btn.next { right: -60px; }
+
+  @media (max-width: 700px) {
+    .carousel-btn.prev { left: 8px; }
+    .carousel-btn.next { right: 8px; }
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1.5rem;
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(201,169,110,0.25);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: none;
+  }
+
+  .dot.active {
+    background: var(--gold);
+    transform: scale(1.4);
+  }
+
+  .carousel-counter {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: rgba(201,169,110,0.5);
+    font-family: 'Jost', sans-serif;
+    font-weight: 200;
+  }
+
+  /* ── SONGS ── */
+  .songs-section {
+    padding: 5rem 1.5rem 6rem;
+    background: linear-gradient(to bottom, var(--deep), #0f0508, var(--deep));
+  }
+
+  .songs-grid {
+    max-width: 780px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .song-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.35s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .song-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(139,26,43,0.15), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+
+  .song-row:hover::before { transform: translateX(0); }
+
+  .song-row:hover { color: var(--gold-light); }
+
+  .song-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: rgba(201,169,110,0.35);
+    width: 28px;
+    flex-shrink: 0;
+    transition: color 0.3s;
+  }
+
+  .song-row:hover .song-num { color: var(--rose); }
+
+  .song-heart {
+    font-size: 1rem;
+    color: var(--rose);
+    opacity: 0;
+    transition: opacity 0.3s;
+    flex-shrink: 0;
+  }
+
+  .song-row:hover .song-heart { opacity: 1; }
+
+  .song-info { flex: 1; }
+
+  .song-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--cream);
+    transition: color 0.3s;
+  }
+
+  .song-row:hover .song-title { color: var(--gold-light); }
+
+  .song-artist {
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(253,246,238,0.4);
+    margin-top: 0.2rem;
+    font-weight: 200;
+  }
+
+  .spotify-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    opacity: 0.35;
+    transition: opacity 0.3s, transform 0.3s;
+  }
+
+  .song-row:hover .spotify-icon { opacity: 1; transform: scale(1.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    border-top: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .footer-heart {
+    font-size: 2.5rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes heartbeat {
+    0%,100% { transform: scale(1); }
+    14%     { transform: scale(1.15); }
+    28%     { transform: scale(1); }
+    42%     { transform: scale(1.1); }
+  }
+
+  footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: rgba(253,246,238,0.5);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<!-- Petals -->
+<script>
+  const colors = ['#c4435a','#e8d5a3','#8b1a2b','#c9a96e'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left: ${Math.random()*100}vw;
+      top: -20px;
+      background: ${colors[i%colors.length]};
+      animation-delay: ${Math.random()*12}s;
+      animation-duration: ${8+Math.random()*10}s;
+      width: ${6+Math.random()*6}px;
+      height: ${9+Math.random()*8}px;
+      border-radius: ${Math.random()>0.5?'50% 0 50% 0':'0 50% 0 50%'};
+    `;
+    document.querySelector('.hero')?.appendChild(p);
+  }
+</script>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="anni-label">Six Beautiful Years Together</div>
+  <h1 class="hero-main">
+    Happy<br><em>Anniversary</em>
+  </h1>
+  <p class="hero-years">For you, Bubu ♡</p>
+  <p class="hero-message">
+    Six years of laughter, growth, adventures, and countless moments I never want to forget.
+    Every single day with you, Bubu, feels like a gift I didn't know I deserved.
+    Here's to forever with you.
+  </p>
+  <div class="scroll-hint">
+    <span>Our Story</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── CAROUSEL ── -->
+<section class="section" id="memories">
+  <div class="section-label reveal">Our Memories</div>
+  <h2 class="section-title reveal">Moments I Treasure</h2>
+
+  <div class="carousel-wrap">
+    <div class="carousel-track-outer">
+      <div class="carousel-track" id="track">
+
+        <!-- Slides 1–15: Replace img-placeholder divs with <img src="your-photo.jpg"> -->
+
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0008 (1).jpg" alt="Mera pyaar" style="width:100%; aspect-ratio:16/10; object-fit:contain; display:block;">
+          <div class="slide-caption">To the nautanki we do ✨</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0009.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Our pretty(obviously) candids</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0011 (1).jpg" alt="Mera pyaar">
+          <div class="slide-caption">I got peace with you</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0013.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Kashmir Ki Kali</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0015.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Just pure passion</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0016 (1).jpg" alt="Mera pyaar">
+          <div class="slide-caption">Can't stop staring at my favourite person</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0018.jpg" alt="Mera pyaar">
+          <div class="slide-caption">To the fun we always have together</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0027.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Celebrating you, always</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0037.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Every sunrise is better with you</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0039 (1).jpg" alt="Mera pyaar">
+          <div class="slide-caption">The proof that i am scared of you</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0040.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Vimal Kesari(idk why)</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0042.jpg" alt="Mera pyaar">
+          <div class="slide-caption">On top of the world with you</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0044.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Dreaming together</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0045.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Here's to us</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="IMG-20260311-WA0034.jpg" alt="Mera pyaar">
+          <div class="slide-caption">Six years… and counting forever</div>
+        </div>
+
+      </div>
+    </div>
+
+    <button class="carousel-btn prev" onclick="move(-1)">&#8592;</button>
+    <button class="carousel-btn next" onclick="move(1)">&#8594;</button>
+
+    <div class="carousel-dots" id="dots"></div>
+    <div class="carousel-counter" id="counter">1 / 15</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SONGS ── -->
+<section class="songs-section" id="songs">
+  <div class="section-label reveal">Bubu and Dudu's Playlist</div>
+  <h2 class="section-title reveal">Songs That Are For You</h2>
+
+  <div class="songs-grid reveal" id="songList">
+    <!-- Songs — update title, artist & Spotify link for each -->
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-heart">❣️</span>
+  <p>With all my love, always and forever - yours, Dudu.</p>
+</footer>
+
+<script>
+/* ── CAROUSEL ── */
+let cur = 0;
+const total = 15;
+const track = document.getElementById('track');
+const dotsEl = document.getElementById('dots');
+const counter = document.getElementById('counter');
+
+// Build dots
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.setAttribute('aria-label', `Go to slide ${i+1}`);
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function goTo(n) {
+  cur = (n + total) % total;
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i===cur));
+  counter.textContent = `${cur+1} / ${total}`;
+}
+
+function move(dir) { goTo(cur + dir); }
+
+// Auto-advance
+setInterval(() => move(1), 5000);
+
+// Touch swipe
+let startX = 0;
+track.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+track.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - startX;
+  if (Math.abs(dx) > 40) move(dx < 0 ? 1 : -1);
+});
+
+/* ── SONGS ── */
+const songs = [
+  { title: "Perfect",           artist: "Ed Sheeran",          url: "https://open.spotify.com/track/0tgVpDi06FyKpA1z0VMD4v" },
+  { title: "Bol Do Na Zara",         artist: "Armaan Malik",          url: "https://open.spotify.com/track/5XD2tP1DRH2NJgp45HiEQA?si=a2f0315ba7ec4657" },
+  { title: "Lover",             artist: "Taylor Swift",         url: "https://open.spotify.com/track/1dGr1c8CrMLDpV6mPbImSI" },
+  { title: "A Thousand Years",  artist: "Christina Perri",      url: "https://open.spotify.com/track/6lanRgr6wXibZr8KgzXxBl" },
+  { title: "hhape of You", artist: "Ed Sheeran",          url: "https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3?si=db6d3ef0423a4106" },
+  { title: "Can't Help Falling in Love", artist: "Elvis Presley", url: "https://open.spotify.com/track/44AyOl4qVkzS48vBsbNXaC" },
+  { title: "Boyfriend", artist: "Karan Aujla",           url: "https://open.spotify.com/track/3ExgWVPWOQts9RVBkqpdic?si=20327bfc2384484a" },
+  { title: "Die With A Smile",  artist: "Lady Gaga & Bruno Mars", url: "https://open.spotify.com/track/2plbrEY59IikOBgBGLjaoe" },
+  { title: "Soulmate",          artist: "Badshah & Arijit Singh",                url: "https://open.spotify.com/track/1tf2iody5iRLYYPDSBpzRc?si=c91395e9da1e4c3b" },
+  { title: "Maan Meri Jaan", artist: "King", url: "https://open.spotify.com/track/1418IuVKQPTYqt7QNJ9RXN?si=3b91ea9d83584f51" },
+  { title: "Senorita",      artist: "Shawn Mendes & Camila Cabello", url: "https://open.spotify.com/track/6v3KW9xbzN5yKLt9YKDYA2?si=207c7052d7884798" },
+  { title: "Finding Her",      artist: "Kushagra",       url: "https://open.spotify.com/track/5ThyDv6aRVU8AH4vXQNldF?si=83fb1673183d469a" },
+  { title: "Samjho Na",     artist: "Aditya Rikhari",            url: "https://open.spotify.com/track/1d5lpW3gUyq537iuyrb9Lf?si=5c3c88e4d9224865" },
+  { title: "Tum Mere Ho",   artist: "Anuv jain",         url: "https://open.spotify.com/track/0eCajpR75pDW0r64U6hP2x?si=f0206bfe25e84b98" },
+  { title: "Savera",           artist: "Iqlipse Nova",           url: "https://open.spotify.com/track/4XA2TXEycTQL3xhPV7L2kt?si=e10934e684c04ed6" },
+];
+
+const list = document.getElementById('songList');
+songs.forEach((s, i) => {
+  list.innerHTML += `
+    <a class="song-row" href="${s.url}" target="_blank" rel="noopener">
+      <span class="song-num">${i+1}</span>
+      <span class="song-heart">♥</span>
+      <div class="song-info">
+        <div class="song-title">${s.title}</div>
+        <div class="song-artist">${s.artist}</div>
+      </div>
+      <svg class="spotify-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="12" fill="#1DB954"/>
+        <path d="M17.25 16.25c-.2 0-.35-.07-.5-.17-1.5-1-3.4-1.5-5.6-1.5-1.17 0-2.33.17-3.4.4-.2.05-.45.07-.55.07-.42 0-.7-.32-.7-.72 0-.45.28-.7.6-.77 1.27-.3 2.6-.47 4.07-.47 2.45 0 4.65.57 6.42 1.72.27.17.42.4.42.72-.02.4-.3.72-.76.72zm.9-2.8c-.25 0-.42-.1-.57-.2-1.72-1.07-4.02-1.7-6.65-1.7-1.37 0-2.6.2-3.57.47-.25.07-.4.12-.6.12-.5 0-.9-.4-.9-.9s.27-.85.7-.97c1.17-.35 2.55-.55 4.4-.55 2.9 0 5.52.72 7.62 2.02.32.2.52.47.52.87-.02.47-.4.84-.95.84zm1.05-3.15c-.22 0-.4-.07-.57-.17-1.97-1.2-5.07-1.87-8.1-1.87-1.55 0-3.1.22-4.47.55-.22.07-.47.12-.65.12-.62 0-1.07-.47-1.07-1.07s.37-1.02.85-1.15c1.55-.42 3.27-.65 5.37-.65 3.3 0 6.72.72 9.22 2.15.37.22.6.55.6 1.02-.02.57-.47 1.07-1.18 1.07z" fill="white"/>
+      </svg>
+    </a>`;
+});
+
+/* ── SCROLL REVEAL ── */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
